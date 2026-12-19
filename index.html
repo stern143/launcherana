@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{margin:0}img{max-width:100%}</style>
 <title>ANA CLIENT</title>
-<meta name="claude:search" content="Strona pobierania ANA CLIENT, launchera Minecraft na Windows. Opis funkcji, podgląd okna, instrukcja instalacji, FAQ i linki do społeczności. Ciemny motyw z czerwono-pomarańczowym gradientem.">
+<meta name="claude:search" content="Strona pobierania ANA CLIENT, launchera Minecraft na Windows. Opis funkcji, podgląd okna, instrukcja instalacji, FAQ i linki do społeczności. Interaktywny podgląd launchera z zakładkami, interaktywny wybór wersji, porównanie z ręczną instalacją, wymagania i lista nowości. Ciemny motyw z czerwono-pomarańczowym gradientem.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#090b11">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFEElEQVR4nMWXS2yUVRTHf+fe25nOfJ2ZDoK6sFoXamIRjBEEDShBFxofCRpdaIIL4yNGFLQaFR/4iAs1PjBxaUSj0cjGuPEBAgEiVVvEgGAIJUKiAXXa0un3zeO7x8V0RqQFZgqJZ/Xlm2/uOed3z/nfc4WaWSBOJnPdYs0yEW4EugEHCKdmClSB/ap8obF/u1Qa3l/3KfWH9iB/uyirxciZqnqKPic3EUG9HlLhoahY+BSwApDqyN0q2M9qfjUGDKee+bGmgAexIqDEt4Wjw2ulvT3fhWGHCLnaB9jT7PhYiwGjyjCeWQbDo2KkcyrORQSRlkFZwIuRTgyPSirI76NWcNAi9nqtTCGIepHtl1SQrzIF7KpKItEGCOVyeSpBAMRmKs6dc0RjQyx/ZBmP964gGhvCOTeVAKykgnxLPScixNUq2WyGPbt/xjnHBRf1UCgM4VwbrbawaelrwFpLKRph+fKHyefzZDIZeh9bQTk6grWtN1BLBIwxlEsR55zTxfaBPjKZDlSVMAy59LIr2D84SLI9hfe+6QBaImCMoVIu8uSTvWSzGbz3qCpBEPD0U09QrYQY0xrUpgkYY4jCMXpmzuT7bZtxzjUqX1XxsWfelQsZGBggnQ6Im6TQdLi14ivx3LNPkUgkUNWGEKkqrs3x/HMr8XEFbaElmyJgraU4OsKChVezYf2XqCrGmMZe15+NMVx73Q2sX/cNQSZHHMcnDaApArVsYdXzKxsZ1x3X97z+btWqZzDW4ptsx5MG4JyleGSIm26+hWuuXkgcx40gtm//if7+/sZ2xHHMVVfOZ8mSJYwdKTQlTk1sgeDjMtu+28Ls2bMaWK21XHvd9VQqZTZuWNd4b4xh165fmDN3PsjJdeGEBJxzhMUCd9511wTn67/dwLp1G9i0cTNffvV1Q4S89/T0XMzSpUsJiyeX6OMSEBG89yQSju3939PdfR7e+1rlo1wydzEXjG6mzQo73Fx29W8EMY0CPXjwILMvncNYGGGtPa5EH5eAtZZobIj777uX88/v/k/Ff/TxJ+z8cRMvLHK8uMiyZ8dW3l/zYaMgvfd0dXXx4IMPUAqHTyjRkxIQEarVCtPyeXb89APTp09vZF+Kxrhw5jzO9XvZcncFUBatSbC72s3enX2kgo7xojQMDRWYNXsOhw8fxrVNflBNSsBaSzk6wooVjzBjxoz/ZL/6nXc5OLiTZxZYakOUsnKB4Y8De3jjrdVHtaVn2rRp9PYup1w6/kE1gUBdcru6zmWgfxvpdApVxVrLX38e5sKey+lOjdB3dxETKwqIFeavCdg9EvDrzh8486yzG+0aRSUuu3weg4P7SKWCCQfVBAIioFrlzTdepbMzRyKRIJlM4pzjpZdfYeTv33l1cUwyq7S1Q6Id2rLKa4tjisOHWPXCyzjnSCaTJBIJstkMb7/1OsLkZ4OjNqXauvNKpUoudwZbtm5lW19fLXtjCMOQ997/mGxHlq/3Vdj0W+rfyU6gEgu5TI4PPvqUdBAQpNO1bMcFKtc5nWKxeGxHxJMOpapKNDY0IdpUkAcgjCY/bFLttYXDYmHCb+3pzqPnxsZQ6lT5XIw8jOpRJIRMbsaERarVKgAdaZ10fK6OUz7Rf8fNI2LV6+f//8UkigoHxPh7RETGxTvmX0Sn07S2tlgRETH+nigqHDCADUeH13rVO1A9JCKW038vBBARsage8qp3hKPDa6lfTvkfr+f/ANmaSvJjaNv1AAAAAElFTkSuQmCC">
@@ -105,23 +105,151 @@ article .ic{transition:transform .35s}article:hover .ic{transform:scale(1.25) ro
 .show{animation:up .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0s)}
 details[open] p{animation:up .35s}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}#bg{display:none}}
+
+/* upgrade */
+body{counter-reset:sec}
+#prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;z-index:50;box-shadow:0 0 12px #ff6a1faa}
+nav{position:sticky;top:max(10px,env(safe-area-inset-top,0px));z-index:20;margin-top:10px;padding:12px 18px;border:1px solid var(--line);border-radius:16px;background:#0e111acc;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.navdl{background:var(--grad);border-radius:10px;padding:9px 18px;font:800 13px var(--h);letter-spacing:.06em;color:#fff;box-shadow:0 4px 20px #ff6a1f44;transition:transform .15s}.navdl:hover{transform:translateY(-1px)}
+.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid #ff6a1f55;background:#ff6a1f14;border-radius:99px;padding:7px 16px;margin-bottom:22px;font-size:13px;font-weight:600;color:#ffd9bd;animation:up .7s backwards}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 #ff6a1fcc;animation:ping 2s infinite}
+@keyframes ping{to{box-shadow:0 0 0 10px #ff6a1f00}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:900px;margin:40px auto 0;text-align:left}
+.stats>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.stats b{display:block;font:italic 900 24px/1.2 var(--h);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.stats span{color:var(--mute);font-size:13px}
+section{counter-increment:sec}
+section h2::before{content:"0" counter(sec);display:block;font:700 13px Inter,"Segoe UI",sans-serif;letter-spacing:.22em;color:var(--orange);margin-bottom:10px}
+article{position:relative}
+article::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+article:hover::after{opacity:1}
+ol li::before{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
+#fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;background:var(--grad);color:#fff;border-radius:99px;padding:14px 24px;font:800 14px var(--h);letter-spacing:.06em;box-shadow:0 8px 34px #ff6a1f77;opacity:0;translate:0 24px;pointer-events:none;transition:opacity .3s,translate .3s}
+#fab.on{opacity:1;translate:0 0;pointer-events:auto}
+.legal{max-width:62ch;margin:10px auto 0;font-size:12px;opacity:.75}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}#fab{left:16px;right:16px;text-align:center}nav{padding:10px 14px}}
+
+/* duży update */
+.rot{font:600 20px var(--h);color:var(--mute);margin:18px 0 0}
+.rot b{display:inline-block;min-width:5.6em;text-align:left;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .5s backwards}
+.mq{overflow:hidden;margin:70px 0 0;border-block:1px solid var(--line);background:#0c0e15aa;padding:16px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq div{display:flex;gap:44px;width:max-content;animation:mq 28s linear infinite;font:800 15px var(--h);letter-spacing:.18em;color:var(--mute)}
+.mq span::after{content:"◆";color:var(--orange);margin-left:44px}
+@keyframes mq{to{translate:-50% 0}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 30px 80px #0008}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{font:700 15px var(--h);color:var(--mute);background:#0c0e15;border:1px solid var(--line);border-radius:12px;padding:11px 22px;cursor:pointer;transition:.2s}
+.tabs button:hover{color:var(--fg);border-color:#ff6a1f88}
+.tabs button[aria-selected=true]{color:#fff;background:var(--grad);border-color:transparent;box-shadow:0 6px 24px #ff6a1f44}
+.tabs button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.pane{min-height:150px;animation:up .4s}
+.pane h3{font-size:24px}.pane p{color:var(--mute);margin:8px 0 14px;max-width:60ch}
+.pane ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.pane li::before{content:"✓";color:var(--orange);font-weight:800;margin-right:10px}
+.cmp{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+.cmp>div{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:14px;padding:16px 22px;border-top:1px solid var(--line);align-items:center}
+.cmp>div:first-child{border:0;background:#0c0e15;font:800 14px var(--h);letter-spacing:.06em;color:var(--mute)}
+.cmp>div:first-child i{font-style:normal;color:var(--orange)}
+.cmp b{font-weight:600}.cmp span{color:var(--mute)}.cmp em{font-style:normal;font-weight:600;color:var(--yellow)}
+.req{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.req>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.req small{display:block;color:var(--orange);font:700 12px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.req b{display:block;font:800 19px var(--h);margin:6px 0 4px}.req span{color:var(--mute);font-size:14px}
+.tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:2px solid var(--line);display:block}
+.tl>li{display:block;border:0;padding:0 0 22px;position:relative;counter-increment:none}
+.tl>li::before{content:"";-webkit-background-clip:border-box;background:var(--grad);position:absolute;left:-35px;top:6px;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 5px #090b11,0 0 18px #ff6a1f}
+.tl b{font:800 18px var(--h)}.tl span{display:block;color:var(--mute);margin-top:4px}
+.cta>div{text-align:center;padding:60px 24px;border-radius:24px;border:1px solid #ff6a1f55;background:radial-gradient(600px 260px at 50% 0,#ff6a1f33,transparent),var(--panel);box-shadow:0 0 90px #ff6a1f22}
+.cta h2::before{display:none}.cta p{color:var(--mute);margin:0 auto 28px;max-width:48ch}
+@media(max-width:760px){.req{grid-template-columns:1fr 1fr}.cmp>div{grid-template-columns:1fr;gap:4px}.cmp>div:first-child{display:none}.cmp b{color:var(--yellow)}}
+
+/* animacje i ikony 2 */
+.hlogo{width:96px;height:96px;margin:0 auto 20px;position:relative;display:grid;place-items:center;animation:flt 4s ease-in-out infinite}
+.hlogo::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px dashed #ff6a1f66;animation:spin 14s linear infinite}
+.hlogo::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(closest-side,#ff6a1f55,transparent);filter:blur(12px);z-index:-1;animation:glow 3s ease-in-out infinite}
+.hlogo svg{width:64px;height:64px;filter:drop-shadow(0 0 14px #ff6a1faa)}
+@keyframes flt{50%{translate:0 -10px}}@keyframes spin{to{rotate:360deg}}@keyframes glow{50%{opacity:.45;scale:1.3}}
+.stats .ic,.req .ic{width:28px;height:28px;margin-bottom:10px;animation:bob 3.4s ease-in-out infinite}
+.stats>div:nth-child(2) .ic,.req>div:nth-child(2) .ic{animation-delay:-.8s}.stats>div:nth-child(3) .ic,.req>div:nth-child(3) .ic{animation-delay:-1.6s}.stats>div:nth-child(4) .ic,.req>div:nth-child(4) .ic{animation-delay:-2.4s}
+@keyframes bob{50%{translate:0 -5px;rotate:-6deg}}
+.stats>div,.req>div{transition:translate .25s,border-color .25s,box-shadow .25s}
+.stats>div:hover,.req>div:hover{translate:0 -6px;border-color:#ff6a1f88;box-shadow:0 14px 40px #ff6a1f22}
+section h2::after{content:"";display:block;width:0;height:3px;border-radius:3px;background:var(--grad);margin-top:14px;transition:width .9s .25s cubic-bezier(.2,.8,.2,1)}
+section h2.show::after{width:72px}.cta h2::after{margin-inline:auto}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;font:800 22px/1 var(--h);color:var(--orange);transition:rotate .3s}
+details[open] summary::after{rotate:45deg}
+header>.btn.dl{translate:var(--tx,0px) var(--ty,0px);transition:transform .15s,translate .2s ease-out}
+.navdl{position:relative;overflow:hidden}#fab{overflow:hidden}
+.rip{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#fff7;pointer-events:none;animation:rip .65s ease-out forwards}
+@keyframes rip{to{scale:14;opacity:0}}
+
+/* podgląd launchera 3 (jak prawdziwy launcher) */
+.win{background:#05060a}
+.bar{background:#07080c}
+.bar .brand{font-size:1.15em;gap:.6em}.bar .brand span{font-weight:400;color:#b9bdcb}
+.ctl{display:flex;gap:1.5em;color:#c9cdd8}.ctl svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.wbody{display:grid;grid-template-columns:5.6em 1fr}
+.wside{display:flex;flex-direction:column;gap:.5em;padding:.7em .55em;background:#07080c;border-right:1px solid var(--line)}
+.wside button{display:flex;flex-direction:column;align-items:center;gap:.5em;padding:.95em .1em .8em;font:600 .72em Inter,"Segoe UI",sans-serif;color:var(--mute);background:none;border:1px solid transparent;border-radius:.9em;cursor:pointer;transition:.2s}
+.wside svg{width:2em;height:2em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wside button:hover{color:var(--fg)}.wside button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.wside button[aria-selected=true]{color:#fff;background:linear-gradient(#ff6a1f26,#ee2b2b18);border-color:#ff6a1f99;box-shadow:0 0 1.2em #ff6a1f22}
+.wmain{position:relative;overflow:hidden;min-width:0;background:radial-gradient(60% 55% at 92% 100%,#ee2b2b28,transparent),radial-gradient(45% 40% at 8% 0,#ff6a1f12,transparent),#06070b}
+.wmain::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,#ff6a1f 1px,transparent 1.6px),radial-gradient(circle,#ffc23d 1px,transparent 1.6px),radial-gradient(circle,#ee2b2b 1px,transparent 1.6px);background-size:190px 150px,260px 210px,150px 240px;background-position:0 0,60px 80px,120px 30px;animation:wdots 40s linear infinite}
+@keyframes wdots{to{background-position:0 -300px,60px -420px,120px -480px}}
+.wp{position:relative;display:none;min-height:27em;padding:1.6em;flex-direction:column;align-items:center;justify-content:center;gap:1em;color:var(--mute);text-align:center}
+.wp.on{display:flex;animation:up .35s}.wp b{color:var(--fg)}.wp .wh{font:800 1.5em var(--h)}
+.wt{font:italic 900 4.2em/1 var(--h);color:#fff;text-shadow:0 0 .4em #ffffff40}
+.wt em{background:linear-gradient(100deg,#ee2b2b,#ff6a1f 55%,#ffc23d);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em;filter:drop-shadow(0 0 .3em #ff6a1f99)}
+.wsub{font:600 1.25em var(--h);color:#aab0c0;margin-top:-.3em}
+.wchip{border:1px solid var(--line);background:#0b0d13;border-radius:.9em;padding:.6em 1.3em;font-size:.85em;color:#b4b9c8}
+.wrun{width:min(68%,24em);border-radius:.9em;border:1px solid #ffc23d99;padding:.8em;font-size:1.5em;letter-spacing:.04em;box-shadow:0 0 2em #ff6a1f44}
+.qc{display:flex;flex-wrap:wrap;gap:.8em;justify-content:center;width:100%;margin-top:.5em}
+.q{flex:0 0 calc((100% - 1.6em)/3);box-sizing:border-box;display:flex;align-items:center;gap:.8em;text-align:left;padding:.85em 1em;background:#0a0c12d9;border:1px solid var(--line);border-radius:.9em;transition:border-color .25s,translate .25s}
+.q:hover{border-color:#ff6a1f88;translate:0 -3px}
+.qi{flex:none;display:grid;place-items:center;height:2.4em;padding-right:.85em;border-right:1px solid #2b303d;color:#9aa0b2}.qi svg{width:1.7em;height:1.7em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.q b{display:block;font-size:.95em}.q small{display:block;font-size:.72em;color:#9aa0b2}.q .go{margin-left:auto;color:#cfd3de}
+.dot{width:1.7em;height:1.7em;border-radius:50%;background:#19d230;box-shadow:0 0 .8em #19d23088}
+.wfoot{display:flex;justify-content:space-between;padding:.8em 1.4em;border-top:1px solid var(--line);background:#07080c;font:600 .8em Inter,"Segoe UI",sans-serif;color:#b4b9c8}.wfoot b{color:#e9ebf2}
+.wp .row{display:flex;justify-content:space-between;align-items:center;gap:1em;width:min(100%,30em);box-sizing:border-box;padding:.8em 1.1em;border:1px solid var(--line);background:#0a0c12d9;border-radius:.8em;text-align:left}
+.vg{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em;width:min(100%,30em)}.vg.c3{grid-template-columns:repeat(3,1fr)}
+.vg span{border:1px solid var(--line);background:#0a0c12d9;border-radius:.7em;padding:.7em .4em}.vg .on{border-color:#ff6a1f88;color:var(--fg);background:#ff3b1f22}
+.tg{flex:none;width:2.6em;height:1.4em;border-radius:1em;background:var(--grad);position:relative}.tg::after{content:"";position:absolute;top:.2em;right:.2em;width:1em;height:1em;border-radius:50%;background:#fff}
+.tg.off{background:#262a36}.tg.off::after{right:auto;left:.2em}
 </style>
 </head>
 <body>
 <div class="orb a"></div><div class="orb b"></div><canvas id="bg" aria-hidden="true"></canvas>
+<div id="prog"></div><a id="fab" class="opendl" href="ana-client.exe">POBIERZ NA WINDOWS</a>
 <div class="wrap">
-<nav><a class="brand" href="#start"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 29h-7L16 15 9 29H2Z" fill="#fff"/><path d="M16 19l5 10H11Z" fill="#ff7a1a"/></svg>ANA <span>CLIENT</span></a><div class="links"><a href="#funkcje">Funkcje</a><a href="#plik">Plik</a><a href="#instalacja">Instalacja</a><a href="#spolecznosc">Społeczność</a><a href="#faq">FAQ</a></div></nav>
+<nav><a class="brand" href="#start"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 29h-7L16 15 9 29H2Z" fill="#fff"/><path d="M16 19l5 10H11Z" fill="#ff7a1a"/></svg>ANA <span>CLIENT</span></a><div class="links"><a href="#funkcje">Funkcje</a><a href="#plik">Plik</a><a href="#instalacja">Instalacja</a><a href="#spolecznosc">Społeczność</a><a href="#faq">FAQ</a></div><a class="navdl opendl" href="ana-client.exe">POBIERZ</a></nav>
 <header id="start">
+<div class="hlogo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 29h-7L16 15 9 29H2Z" fill="#fff"/><path d="M16 19l5 10H11Z" fill="#ff7a1a"/></svg></div>
+<a class="badge" href="#funkcje"><i></i>Launcher Minecraft · Vanilla, Snapshot, Fabric</a><br>
 <h1>ANA <em>CLIENT</em></h1>
+<p class="rot">Graj na <b id="rot">Vanilla</b></p>
 <p class="lead">Twój launcher Minecraft. Wybierz wersję, zaloguj się i graj, z modami z Modrinth i Sodium na start.</p>
 <a class="btn dl" href="ana-client.exe" download="ana-client.exe">POBIERZ NA WINDOWS</a>
 <p class="note" role="status">AnaClient.exe · wersja 1.0 · Windows 64-bit · bez instalatora</p>
-<div class="win" role="img" aria-label="Podgląd okna launchera ANA CLIENT">
-<div class="bar"><span class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 29h-7L16 15 9 29H2Z" fill="#fff"/><path d="M16 19l5 10H11Z" fill="#ff7a1a"/></svg>ANA <span>CLIENT</span></span><span style="color:var(--mute)">—&emsp;▢&emsp;✕</span></div>
-<div class="body"><div class="side"><span class="on">Główna</span><span>Wersje</span><span>Skiny</span><span>Konta</span><span>Ustawienia</span></div>
-<div class="main"><div class="big">ANA <span style="color:var(--orange)">CLIENT</span></div><div style="color:var(--mute)">Twój launcher Minecraft</div><div class="chip">Wybrana wersja: <b>26.4</b></div><div class="run">URUCHOM</div><div class="two"><div class="acc">Konto · Twój nick</div><div class="acc">Discord</div><div class="acc">YouTube</div></div></div></div></div>
+<div class="win" aria-label="Interaktywny podgląd launchera ANA CLIENT"><div class="bar"><span class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 29h-7L16 15 9 29H2Z" fill="#fff"/><path d="M16 19l5 10H11Z" fill="#ff7a1a"/></svg>ANA <span>CLIENT</span></span><span class="ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span></div><div class="wbody"><nav class="wside" role="tablist" aria-label="Zakładki launchera"><button role="tab" aria-selected="true" data-p="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>Główna</button><button role="tab" aria-selected="false" data-p="ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 3v4m8-4v4M4 10h16"/></svg>Wersje</button><button role="tab" aria-selected="false" data-p="mods"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4H6v-4h2a2 2 0 1 0 0-4H6V6h4z"/></svg>Mody</button><button role="tab" aria-selected="false" data-p="acc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Konta</button><button role="tab" aria-selected="false" data-p="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Ustawienia</button></nav><div class="wmain"><div class="wp on" id="wp-home"><div class="wt">ANA <em>CLIENT</em></div><div class="wsub">Twój launcher Minecraft</div><div class="wchip">Wybrana wersja: <b>26.4.1</b> · zmienisz ją w zakładce Wersje</div><div class="run wrun">URUCHOM</div><div class="qc"><div class="q"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><b>Konto</b><small>Non-Premium: Gracz</small></span><span class="go">›</span></div><div class="q"><span class="qi"><i class="dot"></i></span><span><b>Aktywni gracze</b><small>— w launcherze</small></span><span class="go"></span></div><div class="q"><span class="qi">🧩</span><span><b>Mody</b><small>Zainstalowane mody: 0</small></span><span class="go">›</span></div><div class="q"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span><b>Dołącz do discord</b><small>Oficjalna społeczność ANA CLIENT</small></span><span class="go">↗</span></div><div class="q"><span class="qi">▶</span><span><b>YouTube</b><small>Kanał Somtyl143</small></span><span class="go">↗</span></div></div></div>
+<div class="wp" id="wp-ver"><b class="wh">Wersje Minecraft</b><div class="wchip">🔍 Szukaj wersji, np. 1.21.1</div><div class="vg c3"><span class="on">Vanilla</span><span>Snapshot</span><span>Fabric</span></div><div class="vg"><span class="on">26.4.1</span><span>1.21.1</span><span>1.21</span><span>1.20.6</span></div><div>Aktualnie wybrana: <b>26.4.1</b> · Vanilla</div></div>
+<div class="wp" id="wp-mods"><b class="wh">Mody</b><div class="wchip">🔍 Szukaj modów na Modrinth...</div><div class="vg c3"><span class="on">+ Dodaj moda</span><span>📁 Folder wersji</span><span>▶ Uruchom</span></div><div class="vg"><span class="on">Wszystkie</span><span>⭐ Ulubione</span><span>⬇ Zainstalowane</span><span>☁ Online</span></div><div>Zainstalowane mody: 0</div></div>
+<div class="wp" id="wp-acc"><b class="wh">Konta Non-Premium</b><div class="wchip">Aktywny tryb: Non-Premium</div><div class="row"><b>Gracz</b><span>aktywne</span></div><div class="vg c3"><span class="on">+ Dodaj konto Non-Premium</span></div><div>Nick 3–16 znaków · do 20 kont</div></div>
+<div class="wp" id="wp-set"><b class="wh">Ustawienia launchera</b><div class="row"><span><b>Animacja błysku</b><br>Subtelny błysk co 5 sekund</span><i class="tg"></i></div><div class="row"><span><b>Zamknij launcher po uruchomieniu gry</b></span><i class="tg off"></i></div><div class="row"><span><b>Motyw</b></span><b>Ciemny</b></div></div></div></div><div class="wfoot"><span>ANA CLIENT</span><b>ANA CLIENT v1.0</b></div></div>
+<div class="stats"><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v4h4"/></svg><b>1 plik</b><span>bez instalatora i ZIP-a</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Sodium</b><span>włączony na start</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4H6v-4h2a2 2 0 1 0 0-4H6V6h4z"/></svg><b>Modrinth</b><span>mody prosto z launchera</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b>Non-Premium</b><span>zagrasz też bez konta premium</span></div></div>
 </header>
+<div class="mq" aria-hidden="true"><div><span>VANILLA</span> <span>SNAPSHOT</span> <span>FABRIC</span> <span>SODIUM</span> <span>MODRINTH</span> <span>NON-PREMIUM</span> <span>JEDEN PLIK</span> <span>BEZ INSTALATORA</span><span>VANILLA</span> <span>SNAPSHOT</span> <span>FABRIC</span> <span>SODIUM</span> <span>MODRINTH</span> <span>NON-PREMIUM</span> <span>JEDEN PLIK</span> <span>BEZ INSTALATORA</span></div></div>
 <section id="funkcje"><h2>Co dostajesz <em>w środku</em></h2><div class="grid"><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4-8-4zm0 4l8 4 8-4M4 16l8 4 8-4"/></svg><h3>Wybór wersji</h3><p>Vanilla, Snapshot albo Fabric. Wersję znajdziesz przez wyszukiwarkę w zakładce Wersje.</p></article><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h-4v3H6v4H3v4h3v5h5v-3h2v3h5v-5h3v-4h-3V7h-4z"/></svg><h3>Mody z Modrinth</h3><p>Szukasz i instalujesz mody prosto w launcherze. Włączasz je, wyłączasz, usuwasz i oznaczasz ulubione.</p></article><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-13h-7z"/></svg><h3>Sodium od startu</h3><p>Sodium jest domyślnie zainstalowane i pomaga uzyskać więcej FPS. Możesz je w każdej chwili wyłączyć.</p></article><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><h3>Premium i non-premium</h3><p>Logujesz się przez Microsoft albo grasz w trybie non-premium pod własnym nickiem.</p></article><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L3 7l3 4 2-1v11h8V10l2 1 3-4-5-4c-2 3-6 3-8 0z"/></svg><h3>Skiny</h3><p>Zapisz do 10 skinów PNG i wybieraj między nimi. Dostępne po zalogowaniu na konto premium.</p></article><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><h3>Ustawienia pod ręką</h3><p>Motyw ciemny lub jasny, animacja błysku i opcja zamykania launchera po starcie gry.</p></article></div></section>
+<section id="zakladki"><h2>Zakładki <em>launchera</em></h2><div class="grid"><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><h3>Główna</h3><p>Duży przycisk Uruchom, wybrana wersja i skróty do konta, Discorda oraz kanału YouTube.</p></article><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 3v4m8-4v4M4 10h16"/></svg><h3>Wersje</h3><p>Wyszukiwarka i kategorie Vanilla, Snapshot oraz Fabric. Wersję zmieniasz tylko tutaj.</p></article><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4H6v-4h2a2 2 0 1 0 0-4H6V6h4z"/></svg><h3>Mody</h3><p>Pojawia się po wyborze Fabric. Szukaj na Modrinth, dodawaj mody, filtruj: Wszystkie, Ulubione, Zainstalowane, Dostępne online.</p></article><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><h3>Konta</h3><p>Do 20 profili Non-Premium z nickiem od 3 do 16 znaków. Przełączasz je jednym kliknięciem.</p></article><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg><h3>Skiny</h3><p>Do 10 plików PNG. Dostępne po zalogowaniu na konto Premium.</p></article><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><h3>Ustawienia</h3><p>Motyw ciemny lub jasny, animacja błysku, zamykanie launchera po starcie gry i informacje o wersji.</p></article></div></section>
+<section id="demo"><h2>Wybierz i <em>graj</em></h2><div class="demo"><div class="tabs" role="tablist" aria-label="Rodzaj gry"><button role="tab" aria-selected="true" data-k="v">Vanilla</button><button role="tab" aria-selected="false" data-k="s">Snapshot</button><button role="tab" aria-selected="false" data-k="f">Fabric + Sodium</button></div><div class="pane" id="pane" role="tabpanel" aria-live="polite"></div></div></section>
+<section id="porownanie"><h2>Mniej klikania, <em>więcej grania</em></h2><div class="cmp"><div><span></span><span>NA WŁASNĄ RĘKĘ</span><span><i>ANA CLIENT</i></span></div>
+<div><b>Java</b><span>szukasz i instalujesz ręcznie</span><em>pobierana automatycznie</em></div>
+<div><b>Fabric i mody</b><span>kopiowanie plików do folderów</span><em>mody z Modrinth w launcherze</em></div>
+<div><b>Wersje gry</b><span>osobne profile i foldery</span><em>wybór w jednym oknie</em></div>
+<div><b>Instalacja</b><span>instalatory i konfiguracja</span><em>jeden plik .exe, bez instalatora</em></div></div></section>
+<section id="dla"><h2>Dla <em>kogo</em></h2><div class="grid"><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><h3>Dla nowych graczy</h3><p>Wybierasz wersję, klikasz Uruchom i grasz. Java i pliki gry pobierają się same.</p></article><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4H6v-4h2a2 2 0 1 0 0-4H6V6h4z"/></svg><h3>Dla fanów modów</h3><p>Fabric, Sodium i mody z Modrinth bez ręcznego kopiowania plików.</p></article><article><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2 5 5 5 9l-2 4H9l-2-4c0-4 2-7 5-9zM9 15l-3 4 4-1M15 15l3 4-4-1"/><circle cx="12" cy="9" r="1.5"/></svg><h3>Dla ciekawskich</h3><p>Snapshoty pozwalają wypróbować nowości, zanim trafią do oficjalnej wersji.</p></article></div></section>
+<section id="wymagania"><h2>Czego <em>potrzebujesz</em></h2><div class="req"><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><small>System</small><b>Windows</b><span>wersja 64-bit</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><small>Pamięć</small><b>8 GB RAM</b><span>zalecane, gra dostaje 4 GB</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><small>Dysk</small><b>Kilka GB</b><span>na pliki gry, Javę i mody</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10.5 10.5 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><small>Internet</small><b>Przy starcie</b><span>pobranie plików wybranej wersji</span></div></div></section>
 <section id="plik"><h2>Co pobierasz: <em>AnaClient.exe</em></h2><div class="file">
 <div class="spec"><dl>
 <div class="r"><dt>Nazwa pliku</dt><dd><code>AnaClient.exe</code></dd></div>
@@ -138,6 +266,7 @@ details[open] p{animation:up .35s}
 <ul><li><b>Chrome / Edge:</b> naciśnij Ctrl+J, kliknij ⋮ przy pliku, wybierz Zachowaj, a potem Zachowaj mimo to.</li><li><b>SmartScreen:</b> kliknij Więcej informacji, a potem Uruchom mimo to.</li></ul>
 <p>Launcher zapisuje dane tylko w folderze użytkownika i nie wymaga uprawnień administratora do uruchomienia.</p></div>
 </div></section>
+<section id="nowosci"><h2>Co w <em>wersji 1.0</em></h2><ol class="tl"><li><b>Wybór wersji</b><span>Vanilla, Snapshot i Fabric w jednym oknie.</span></li><li><b>Mody i Sodium</b><span>Mody z Modrinth oraz Sodium włączony na start.</span></li><li><b>Java bez wysiłku</b><span>Launcher sam pobiera potrzebną Javę.</span></li><li><b>Konta Non-Premium</b><span>Do 20 profili offline z nickiem od 3 do 16 znaków.</span></li><li><b>Jeden plik</b><span>AnaClient.exe działa bez instalatora.</span></li></ol></section>
 <section id="instalacja"><h2>Od pobrania do gry</h2><ol>
 <li><h3>Pobierz</h3><p>Kliknij przycisk pobierania i zapisz plik AnaClient.exe na komputerze (np. w Pobranych lub na pulpicie).</p></li>
 <li><h3>Uruchom i zaloguj się</h3><p>Otwórz AnaClient.exe (jeśli Windows pokaże ostrzeżenie, zobacz sekcję Plik poniżej), przejdź do zakładki Konta i wybierz sposób logowania.</p></li>
@@ -149,16 +278,21 @@ details[open] p{animation:up .35s}
 <details><summary>Czy plik AnaClient.exe jest bezpieczny i dlaczego Windows go blokuje?</summary><p><b>Tak, AnaClient.exe jest bezpieczny.</b> To nasz własny launcher: nie instaluje niczego w systemie, nie wymaga uprawnień administratora i łączy się tylko z serwerami Mojang, Fabric, Modrinth i Adoptium (Java). Nigdy nie prosi o hasło do konta.</p><p>Ostrzeżenie pojawia się, bo plik nie ma jeszcze płatnego podpisu cyfrowego. SmartScreen i przeglądarki pokazują je przy każdym nowym, niepodpisanym programie, nawet gdy jest w pełni bezpieczny. Pobieraj go wyłącznie z tej strony.</p><ul><li>Chrome / Edge: Ctrl+J, ⋮ przy pliku, Zachowaj, Zachowaj mimo to.</li><li>SmartScreen: Więcej informacji, Uruchom mimo to.</li></ul></details>
 <details><summary>Czy muszę instalować Javę?</summary><p>Nie. Launcher najpierw szuka pasującej Javy w systemie, a jeśli jej nie ma, sam pobiera ją do folderu <b>%APPDATA%\AnaClient\runtime</b>. Wymagana wersja zależy od wersji Minecrafta.</p></details>
 <details><summary>Gdzie launcher zapisuje dane?</summary><p>W folderze <b>%APPDATA%\AnaClient</b>. Tam są ustawienia, lista kont Non-Premium, pobrane pliki gry i logi. Aby wyczyścić dane launchera, zamknij go i usuń ten folder. Sam plik AnaClient.exe możesz skasować w każdej chwili, bo nic nie instaluje się w systemie.</p></details>
-<details><summary>Czy ANA CLIENT działa bez konta premium?</summary><p>Tak. W zakładce <b>Konta</b> wpisujesz nick (od 3 do 16 znaków) i klikasz „Ustaw nick i graj Non-Premium”.</p><p>W tym trybie nie dodasz skinów w launcherze, a serwery z weryfikacją kont (online mode) Cię nie wpuszczą.</p></details>
-<details><summary>Jak zalogować się na konto premium?</summary><p>Otwórz zakładkę <b>Konta</b> i kliknij „Zaloguj przez Microsoft”. Potrzebujesz konta Microsoft, które ma Minecraft: Java Edition.</p><p>Jeśli masz ustawione oba tryby, możesz wrócić do premium przyciskiem „Ustaw konto Premium jako aktywne”. Po zmianie konta uruchom grę ponownie.</p></details>
+<details><summary>Czy ANA CLIENT działa bez konta premium?</summary><p>Tak. W zakładce <b>Konta</b> wpisujesz nick (od 3 do 16 znaków) i klikasz „Dodaj konto Non-Premium”. Możesz zapisać do 20 takich profili.</p><p>W tym trybie nie dodasz skinów w launcherze, a serwery z weryfikacją kont (online mode) Cię nie wpuszczą.</p></details>
+<details><summary>Czy mogę zalogować się kontem Microsoft (premium)?</summary><p>W wersji 1.0 logowanie przez Microsoft nie jest jeszcze dostępne. Launcher nie tworzy fikcyjnych kont premium, więc sekcja „Konta Premium Microsoft” w zakładce <b>Konta</b> na razie jest tylko zapowiedzią.</p><p>Na razie możesz grać na kontach Non-Premium.</p></details>
 <details><summary>Jakie wersje Minecrafta mogę wybrać?</summary><p>W zakładce <b>Wersje</b> są trzy kategorie:</p><ul><li><b>Vanilla</b>: oficjalne wydania gry.</li><li><b>Snapshot</b>: wersje testowe z nowościami, które mogą mieć błędy.</li><li><b>Fabric</b>: wersje do grania z modami.</li></ul><p>Konkretną wersję znajdziesz przez wyszukiwarkę, np. wpisując 1.21.1.</p></details>
 <details><summary>Jak zainstalować mody?</summary><ol class="m"><li>W zakładce <b>Wersje</b> wybierz wersję z kategorii <b>Fabric</b>. Dopiero wtedy pojawi się zakładka <b>Mody</b>.</li><li>Wpisz nazwę moda w wyszukiwarce. Wyniki pochodzą z Modrinth.</li><li>Kliknij „Zainstaluj” i uruchom grę.</li></ol><p>Mody możesz włączać, wyłączać, usuwać i dodawać do ulubionych. Przycisk „Folder wersji” otwiera pliki wybranej wersji.</p></details>
 <details><summary>Czy mogę wyłączyć Sodium?</summary><p>Tak. Sodium to mod poprawiający wydajność renderowania. Jest włączony domyślnie, ale możesz go wyłączyć, np. gdy inny mod z nim nie działa. Ile FPS zyskasz, zależy od komputera i ustawień gry.</p></details>
-<details><summary>Jak dodać własny skin?</summary><p>Zaloguj się na konto premium, otwórz zakładkę <b>Skiny</b> i kliknij „Dodaj skin”. Możesz zapisać do 10 plików PNG i wybrać ten, który launcher ma zapamiętać.</p></details>
+<details><summary>Jak dodać własny skin?</summary><p>Zakładka <b>Skiny</b> pozwala zapisać do 10 plików PNG, ale tylko po zalogowaniu na konto Premium. Ponieważ logowanie Microsoft nie jest jeszcze dostępne w wersji 1.0, na razie nie dodasz skinów.</p></details>
 <details><summary>Ile pamięci RAM używa gra?</summary><p>Launcher przydziela Minecraftowi stałe 4 GB. Komputer potrzebuje też pamięci dla systemu i innych programów, więc przed grą warto zamknąć te, których nie używasz.</p></details>
 <details><summary>Dlaczego pierwsze uruchomienie trwa długo?</summary><p>Launcher pobiera wtedy pliki wybranej wersji gry i potrzebną Javę. Postęp widać na pasku. Nie zamykaj launchera i sprawdź, czy masz połączenie z internetem.</p></details>
 <details><summary>Co zrobić, gdy gra się nie uruchamia?</summary><ul><li>Przeczytaj komunikat pod przyciskiem „Uruchom”.</li><li>Sprawdź internet i wolne miejsce na dysku.</li><li>Uruchom launcher ponownie.</li><li>Jeśli używasz modów, wyłącz ostatnio dodane.</li></ul><p>Gdy to nie pomoże, napisz na naszym Discordzie.</p></details>
-<details><summary>Gdzie zgłosić błąd lub pomysł?</summary><p>Na <a href="https://discord.gg/jTSEQsmZxD" target="_blank" rel="noopener">naszym Discordzie</a>. Przy błędzie podaj wersję gry i launchera, opisz, co kliknąłeś, i dołącz zrzut ekranu. Nigdy nie wysyłaj nikomu hasła do konta.</p></details></section>
+<details><summary>Gdzie zgłosić błąd lub pomysł?</summary><p>Na <a href="https://discord.gg/jTSEQsmZxD" target="_blank" rel="noopener">naszym Discordzie</a>. Przy błędzie podaj wersję gry i launchera, opisz, co kliknąłeś, i dołącz zrzut ekranu. Nigdy nie wysyłaj nikomu hasła do konta.</p></details>
+<details><summary>Jak działają mody w launcherze?</summary><p>Zakładka <b>Mody</b> pojawia się po wybraniu wersji Fabric. Wyszukujesz mody na Modrinth i dodajesz je przyciskiem „+ Dodaj moda”. Listę filtrujesz: Wszystkie, Ulubione, Zainstalowane, Dostępne online. Przycisk „Folder wersji” otwiera folder wybranej wersji gry.</p></details>
+<details><summary>Czy launcher ma jasny motyw?</summary><p>Tak. W <b>Ustawieniach</b> wybierzesz ciemny lub jasny motyw, wyłączysz animację błysku i włączysz zamykanie launchera po uruchomieniu gry. Przycisk „Przywróć domyślny wygląd” cofa te zmiany.</p></details>
+<details><summary>Jak zmienić wersję Minecrafta?</summary><p>Tylko w zakładce <b>Wersje</b>. Wybierz kategorię (Vanilla, Snapshot lub Fabric), wyszukaj wersję, np. 1.21.1, i kliknij ją. Wybrana wersja pokazuje się potem na ekranie głównym.</p></details></section>
+<section class="cta"><div><h2>Gotowy do <em>gry?</em></h2><p>Pobierz AnaClient.exe, uruchom i wybierz wersję. Reszta dzieje się sama.</p><a class="btn opendl" href="ana-client.exe">POBIERZ NA WINDOWS</a></div></section>
+<footer><b style="font-family:var(--h);color:var(--fg)">ANA CLIENT</b> · launcher Minecraft na Windows<p class="legal"></p></footer>
 </div>
 <dialog id="dlg" aria-labelledby="dlgt"><div class="in">
 <h2 id="dlgt">Pobierz na Windows</h2>
@@ -183,6 +317,40 @@ document.getElementById('cancel').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 go.addEventListener('click',()=>dlg.close());   // przeglądarka sama rozpocznie pobieranie linku
 
+// upgrade: pasek postępu, pływający przycisk, dodatkowe przyciski pobierania
+const prog=document.getElementById('prog'),fab=document.getElementById('fab');
+document.querySelectorAll('.opendl').forEach(a=>{a.href=DOWNLOAD_URL;a.addEventListener('click',e=>{if(typeof dlg.showModal==='function'){e.preventDefault();dlg.showModal()}})});
+addEventListener('scroll',()=>{prog.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>fab.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(dl);
+
+// duży update: zakładki wersji i rotujące słowo
+const D={v:['Czysty Minecraft','Oficjalne wydania prosto z serwerów Mojang, bez dodatków.',['Pliki gry i Java pobierają się same','Najprostszy start dla nowych graczy']],s:['Snapshoty','Testuj nowości, zanim trafią do oficjalnego wydania.',['Wersje testowe od Mojang','Dla ciekawskich, mogą zawierać błędy']],f:['Fabric + Sodium','Lekki modloader z modami z Modrinth.',['Sodium włączony na start','Mody dodajesz z poziomu launchera']]};
+const pane=document.getElementById('pane');
+function tab(k){const d=D[k];pane.innerHTML='';pane.style.animation='none';pane.offsetHeight;pane.style.animation='';
+  const h=document.createElement('h3');h.textContent=d[0];const p=document.createElement('p');p.textContent=d[1];const u=document.createElement('ul');
+  d[2].forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});pane.append(h,p,u);
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k))}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.k)));tab('v');
+const W=['Vanilla','Snapshot','Fabric','Sodium'],rot=document.getElementById('rot');let wi=0;
+setInterval(()=>{wi=(wi+1)%W.length;rot.textContent=W[wi];rot.style.animation='none';rot.offsetHeight;rot.style.animation=''},2200);
+
+// animacje 2: konfetti, ripple, magnes
+function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100';c.width=innerWidth;c.height=innerHeight;document.body.append(c);
+  const x=c.getContext('2d'),cl=['#ee2b2b','#ff6a1f','#ffc23d','#ffffff'];
+  const P=Array.from({length:110},()=>({x:c.width/2,y:c.height*.55,vx:(Math.random()-.5)*18,vy:-Math.random()*17-4,s:5+Math.random()*7,r:Math.random()*6,c:cl[Math.random()*4|0]}));let t=0;
+  (function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++t<110)requestAnimationFrame(f);else c.remove()})()}
+go.addEventListener('click',burst);
+document.querySelectorAll('.btn,.navdl,#fab').forEach(b=>b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rip';d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px';b.append(d);setTimeout(()=>d.remove(),700)}));
+const hb=document.querySelector('header .btn.dl');
+hb.addEventListener('pointermove',e=>{const r=hb.getBoundingClientRect();hb.style.setProperty('--tx',(e.clientX-r.left-r.width/2)/r.width*14+'px');hb.style.setProperty('--ty',(e.clientY-r.top-r.height/2)/r.height*10+'px')});
+hb.addEventListener('pointerleave',()=>{hb.style.removeProperty('--tx');hb.style.removeProperty('--ty')});
+
+// podgląd launchera: zakładki
+document.querySelectorAll('.wside button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.wside button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.wp').forEach(p=>p.classList.toggle('on',p.id==='wp-'+b.dataset.p))}));
+
 // animacje
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const c=document.getElementById('bg'),x=c.getContext('2d');let W,H,P=[];
@@ -193,10 +361,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const win=document.querySelector('.win');
   win.addEventListener('pointermove',e=>{const r=win.getBoundingClientRect();win.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*8+'deg');win.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*8+'deg')});
   win.addEventListener('pointerleave',()=>{win.style.removeProperty('--rx');win.style.removeProperty('--ry')});
-  const tabs=[...document.querySelectorAll('.side span')];let n=0;
-  setInterval(()=>{tabs[n].classList.remove('on');n=(n+1)%tabs.length;tabs[n].classList.add('on')},1800);
+  const wb=[...document.querySelectorAll('.wside button')];let n=0,auto=true;
+  const stop=()=>{auto=false};win.addEventListener('pointerenter',stop);wb.forEach(b=>b.addEventListener('pointerdown',stop));
+  if(wb.length)setInterval(()=>{if(!auto)return;n=(n+1)%wb.length;wb[n].click()},3200);
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.15});
-  document.querySelectorAll('section h2,article,.spec,.warn,#instalacja li,.soc,details').forEach((el,i)=>{el.style.setProperty('--d',(i%3)*.1+'s');io.observe(el);el.addEventListener('animationend',()=>el.classList.remove('show'))});
+  document.querySelectorAll('section h2,article,.spec,.warn,#instalacja li,.soc,details,.demo,.cmp,.req>div,.tl>li,.cta>div').forEach((el,i)=>{el.style.setProperty('--d',(i%3)*.1+'s');io.observe(el);el.addEventListener('animationend',()=>el.classList.remove('show'))});
 }
 document.querySelectorAll('article').forEach(a=>a.addEventListener('pointermove',e=>{const r=a.getBoundingClientRect();a.style.setProperty('--mx',e.clientX-r.left+'px');a.style.setProperty('--my',e.clientY-r.top+'px')}));
 </script>
