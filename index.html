@@ -71,9 +71,6 @@ dialog[open]{animation:up .35s cubic-bezier(.2,.8,.2,1)}
 dialog .in{padding:32px 28px 26px}
 dialog h2{font-size:28px;margin:0 0 6px}
 dialog .sub{color:var(--mute);font-size:14px;margin:0}
-.cnt{margin:22px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#0c0e15}
-.cnt b{display:block;font:italic 900 44px/1.1 var(--h);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
-.cnt span{color:var(--mute);font-size:14px}
 dialog .btn{display:block;width:100%;box-sizing:border-box;padding:17px 12px;font-size:17px;animation:none}
 .cancel{margin-top:12px;width:100%;background:none;border:1px solid var(--line);color:var(--mute);border-radius:12px;padding:13px;font:600 15px Inter,"Segoe UI",sans-serif;cursor:pointer;transition:color .2s,border-color .2s}
 .cancel:hover{color:var(--fg);border-color:var(--orange)}
@@ -162,8 +159,7 @@ details[open] p{animation:up .35s}
 </div>
 <dialog id="dlg" aria-labelledby="dlgt"><div class="in">
 <h2 id="dlgt">Pobierz na Windows</h2>
-<p class="sub">AnaClient.exe · wersja 1.0 · Windows 64-bit</p>
-<div class="cnt"><b id="cnt" aria-live="polite">—</b><span>osób już pobrało launcher<br><small id="cntnote" style="font-size:12px"></small></span></div>
+<p class="sub" style="margin-bottom:24px">AnaClient.exe · wersja 1.0 · Windows 64-bit</p>
 <a class="btn" id="go" href="ana-client.exe" download="ana-client.exe">POBIERZ NA WINDOWS</a>
 <button type="button" class="cancel" id="cancel">Anuluj</button>
 </div></dialog>
@@ -171,36 +167,18 @@ details[open] p{animation:up .35s}
 // WKLEJ TUTAJ SWOJE LINKI
 const GITHUB_REPO  = "";   // np. "twojnick/pobieranieanaclient": plik pobiera się z najnowszego wydania (Releases) na GitHubie; puste = plik leży obok index.html
 const DOWNLOAD_URL = GITHUB_REPO ? `https://github.com/${GITHUB_REPO}/releases/latest/download/ana-client.exe` : "ana-client.exe";
-const COUNT_URL    = "";   // adres workera licznika pobrań (download-counter-worker.js, liczy 1 pobranie na IP); puste = licznik pokazuje „—”
 const DISCORD_URL  = "https://discord.gg/jTSEQsmZxD";
 const dl=document.querySelector('.dl'),d=document.getElementById('discord');
 dl.href=DOWNLOAD_URL;
 if(DISCORD_URL){d.href=DISCORD_URL;d.target='_blank';d.rel='noopener'}else{document.getElementById('dnote').textContent='Zaproszenie pojawi się wkrótce'}
 
 // okno pobierania
-const dlg=document.getElementById('dlg'),go=document.getElementById('go'),cnt=document.getElementById('cnt');
+const dlg=document.getElementById('dlg'),go=document.getElementById('go');
 go.href=DOWNLOAD_URL;
-const base=COUNT_URL.replace(/\/+$/,'');
-const note=document.getElementById('cntnote');
-async function loadCount(){
-  try{
-    if(base){   // licznik z workera: 1 pobranie na adres IP
-      const r=await fetch(base,{cache:'no-store'});const j=await r.json();
-      if(typeof j.downloads==='number'){cnt.textContent=j.downloads.toLocaleString('pl-PL');note.textContent='liczone raz na adres IP'}
-    }else if(GITHUB_REPO){   // bez workera: suma pobrań pliku z GitHub Releases
-      const r=await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=100`);const j=await r.json();
-      let t=0;for(const rel of j)for(const a of rel.assets||[])if(a.name==='ana-client.exe')t+=a.download_count;
-      cnt.textContent=t.toLocaleString('pl-PL');note.textContent='liczba pobrań z GitHub Releases';
-    }
-  }catch(e){}
-}
-dl.addEventListener('click',e=>{if(typeof dlg.showModal!=='function')return;e.preventDefault();dlg.showModal();loadCount()});
+dl.addEventListener('click',e=>{if(typeof dlg.showModal!=='function')return;e.preventDefault();dlg.showModal()});
 document.getElementById('cancel').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-go.addEventListener('click',()=>{
-  if(base){try{fetch(base+'/download',{method:'POST',keepalive:true}).catch(()=>{})}catch(e){}}
-  dlg.close();   // przeglądarka sama rozpocznie pobieranie linku
-});
+go.addEventListener('click',()=>dlg.close());   // przeglądarka sama rozpocznie pobieranie linku
 
 // animacje
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
